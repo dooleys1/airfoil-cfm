@@ -138,3 +138,5 @@ ax.add_patch(plt.Rectangle((cd_lo * 1e4, cl_lo), (cd_hi - cd_lo) * 1e4, cl_hi - 
 ax.set_xlabel(r"$C_D$ (counts, $\times 10^{-4}$)"); ax.set_ylabel(r"$C_L$")
 ax.legend(markerscale=6, fontsize=7, frameon=False)
 fig.tight_layout(); fig.savefig("figures/data_coverage.png", dpi=200)
+os.makedirs("report/figures", exist_ok=True)
+fig.savefig("report/figures/data_coverage.pdf", dpi=200)

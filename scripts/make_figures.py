@@ -13,6 +13,7 @@ from airfoil_cfm import geometry
 
 os.makedirs("figures", exist_ok=True)
 os.makedirs("report/tables", exist_ok=True)
+os.makedirs("report/figures", exist_ok=True)
 plt.rcParams.update({"font.size": 8, "font.family": "serif", "axes.spines.top": False,
                      "axes.spines.right": False})
 BLUE, RED, GRAY, GREEN, PURPLE = "#4C72B0", "#C44E52", "#7F7F7F", "#55A868", "#8172B2"
@@ -29,6 +30,7 @@ def ms(frame, col):
 
 def save(fig, name):
     fig.savefig(f"figures/{name}.pdf"); fig.savefig(f"figures/{name}.png", dpi=200)
+    fig.savefig(f"report/figures/{name}.pdf")          # the report folder is self-contained
     plt.close(fig)
 
 

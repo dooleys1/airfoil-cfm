@@ -1,0 +1,17 @@
+name: airfoil-cfm
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - torch==2.15.0
+      - aerosandbox==4.2.10
+      - neuralfoil==0.3.3
+      - numpy
+      - scipy
+      - matplotlib
+      - pyyaml
+      - pandas
+      - pytest
+      - -e .

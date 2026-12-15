@@ -1,0 +1,9 @@
+# Conditional flow matching with classifier-free-guidance training
+model: cfm
+width: 256
+depth: 4
+steps: 8000         # optimizer steps (early stopping on val loss)
+batch: 512
+lr: 1.0e-3
+p_uncond: 0.15      # probability of dropping the condition during training
+eval_every: 200

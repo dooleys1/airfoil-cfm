@@ -1,0 +1,8 @@
+# Deterministic baseline: same MLP trunk, MSE loss, c -> x
+model: regression
+width: 256
+depth: 4
+steps: 8000
+batch: 512
+lr: 1.0e-3
+eval_every: 200

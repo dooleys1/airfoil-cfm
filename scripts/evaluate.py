@@ -7,7 +7,8 @@ Protocol
     weight w*), 200 random typical test targets, and every target in the
     withheld (CL, CD) block.
   * CFM: K=32 samples per target, Euler solver. Sweep w with 32 steps; then,
-    at w*, sweep the number of steps.
+    at w*, sweep the number of steps. w* and steps* are both chosen on the
+    validation targets only.
   * Regression: 1 design per target. Retrieval: the K=32 training designs with
     the nearest normalized condition.
   * Every candidate is re-evaluated with NeuralFoil (src/airfoil_cfm/metrics.py).
@@ -143,13 +144,18 @@ def main():
     for seed in args.seeds:
         cfm, cnorm = load_model(f"results/cfm_seed{seed}")
         for steps in STEP_GRID:
-            if steps == DEFAULT_STEPS:
-                continue
-            for tset in ["test"]:
+            if steps == DEFAULT_STEPS and w_star in W_GRID:
+                continue                     # already evaluated in the w sweep
+            for tset in ["val", "test", "withheld"]:
                 X, dt = cfm_candidates(cfm, cnorm, desc[tset]["C"], w_star, steps, seed)
                 record("cfm", seed, w_star, steps, tset, X, dt)
     df = pd.DataFrame(rows)
+    # choose the number of steps on VALIDATION per-sample success, at w*
+    vs = df[(df.method == "cfm") & (df.targets == "val") & (df.w == w_star)].groupby("steps").success_per_sample.mean()
+    steps_star = int(vs.idxmax())
+    print("validation success by steps:\n", vs.round(3).to_string(), "\nsteps* =", steps_star, flush=True)
     df["w_star"] = w_star
+    df["steps_star"] = steps_star
     df.to_csv(f"{OUT}/summary.csv", index=False)
 
     # --- region breakdown on typical test targets, every seed ---

@@ -131,17 +131,22 @@ def fmt(m, s, pct=True, nd=1):
     return f"{m:.3f}" + ("" if np.isnan(s) or abs(s) < 1e-9 else rf" $\pm$ {s:.3f}")
 
 
+steps_star = int(df.steps_star.iloc[0])
 rows = [("Retrieval ($k{=}32$)", "retrieval", None), ("MSE regression", "regression", None)] + \
-       [(rf"CFM, $w={w:g}$" + (r" ($w^\star$)" if w == w_star else ""), "cfm", w) for w in [0.0, 0.5, 1.0, 2.0, 4.0]]
+       [(rf"CFM, $w={w:g}$" + (r" ($w^\star$)" if w == w_star else ""), "cfm", w) for w in [0.0, 0.5, 1.0, 2.0, 4.0]] + \
+       [(rf"CFM, $w^\star$, {steps_star} steps ($s^\star$)", "cfm_steps_star", w_star)]
 cols = [("success_per_sample", True), ("success_best_of_K", True), ("valid_rate", True),
         ("CL_MAE", False), ("CD_relMAE", True), ("diversity_success", False)]
 lines = []
 for tset in ["test", "withheld"]:
     lines.append(rf"\multicolumn{{7}}{{l}}{{\emph{{{'Typical test targets (200)' if tset == 'test' else 'Withheld block (80)'}}}}}\\")
     for label, meth, w in rows:
-        f = main[(main.method == meth) & (main.targets == tset)]
-        if w is not None:
-            f = f[f.w == w]
+        if meth == "cfm_steps_star":
+            f = df[(df.method == "cfm") & (df.targets == tset) & (df.w == w) & (df.steps == steps_star)]
+        else:
+            f = main[(main.method == meth) & (main.targets == tset)]
+            if w is not None:
+                f = f[f.w == w]
         cells = []
         for c, pct in cols:
             m, s = ms(f, c)

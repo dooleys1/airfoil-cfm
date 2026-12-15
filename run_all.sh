@@ -11,4 +11,9 @@ for seed in 0 1 2; do
 done
 python scripts/evaluate.py --seeds 0 1 2    # results/eval/*.csv
 python scripts/make_figures.py              # figures/ and report/tables/
+# Optional: build XFOIL and re-score every test candidate with it (~20 min)
+if [ "${WITH_XFOIL:-1}" = 1 ]; then
+  [ -x third_party/Xfoil/bin/xfoil ] || ./scripts/install_xfoil.sh
+  PYTHONPATH=scripts python scripts/xfoil_check.py --seeds 0 1 2
+fi
 pytest -q tests

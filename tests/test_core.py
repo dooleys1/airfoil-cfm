@@ -44,3 +44,16 @@ def test_one_euler_step_lands_on_model_mean():
     xs = sample(m, torch.zeros(500, 1), steps=1, method="euler")
     assert torch.allclose(xs.mean(0), mean, atol=0.1)
     assert xs.std(0).max() < 0.15        # collapsed near the mean, unlike the data (std 0.3)
+
+
+def test_xfoil_matches_builtin_reference_if_built():
+    """CST NACA 2412 at alpha=4, Re=1e6 in our XFOIL build vs. NeuralFoil."""
+    import os
+    import pytest
+    from airfoil_cfm import aero, xfoil
+    if not os.path.exists(xfoil.XFOIL_BIN):
+        pytest.skip("XFOIL not built (scripts/install_xfoil.sh)")
+    p = geometry.from_kulfan_airfoil(asb.Airfoil("naca2412").to_kulfan_airfoil(8))
+    cl, cd, ok = xfoil.run_one(p)
+    nf = aero.evaluate(p[None])
+    assert ok and abs(cl - nf["CL"][0]) < 0.03 and abs(cd - nf["CD"][0]) / cd < 0.05

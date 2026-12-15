@@ -12,3 +12,6 @@ results/
 *.log
 *.out
 *.synctex.gz
+
+# XFOIL source and binary (rebuilt by scripts/install_xfoil.sh)
+third_party/

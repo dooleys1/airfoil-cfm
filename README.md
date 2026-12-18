@@ -61,8 +61,6 @@ scripts/
   install_xfoil.sh      download and compile XFOIL 6.99 into third_party/ (not tracked)
   xfoil_check.py        re-score every test candidate with XFOIL
 tests/              pytest checks (CST matches AeroSandbox, validity, one-step property)
-proposal/           LaTeX source of the project proposal
-report/             LaTeX source of the final report (self-contained; upload to Overleaf)
 ```
 
 `data/` and `results/` are not tracked; `run_all.sh` regenerates them.
